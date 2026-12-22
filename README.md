@@ -44,6 +44,19 @@ The local workspace adapts the workload and platform settings from
 [Buildbarn bb-deployments at 8a81733e6fb3](https://github.com/buildbarn/bb-deployments/tree/8a81733e6fb3)
 under the [Apache 2.0 license](benchmarks/abseil-hello/LICENSE.buildbarn).
 
+### Initial benchmark results
+
+Both runs passed on a single Linux x86-64 Coder devbox with 16 vCPUs, using
+Bazel 10.0.0rc4 and Buildbarn's Docker Compose deployment with FUSE workers.
+
+| Run | Bazel elapsed | Remote executions | Remote cache hits |
+| --- | ---: | ---: | ---: |
+| Cold | 113.245 s | 602 | 0 |
+| Warm | 3.108 s | 0 | 602 |
+
+The cold timing includes first-run Bazel setup. Buildbarn stayed up between
+runs, and the runner cleared Bazel's local build state before each run.
+
 ## Contributing benchmarks
 
 Each benchmark should stand on its own and answer a useful performance question.
