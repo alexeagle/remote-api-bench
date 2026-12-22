@@ -1,0 +1,10 @@
+# Workload settings adapted from Buildbarn bb-deployments (Apache-2.0).
+build --cxxopt=-std=c++17
+build --host_cxxopt=-std=c++17
+build --incompatible_strict_action_env
+test --test_output=errors
+
+build:remote-ubuntu-22-04 --dynamic_mode=off
+build:remote-ubuntu-22-04 --jobs=64
+build:remote-ubuntu-22-04 --remote_download_outputs=toplevel
+build:remote-ubuntu-22-04 --extra_execution_platforms=//:ubuntu-act-22-04-platform

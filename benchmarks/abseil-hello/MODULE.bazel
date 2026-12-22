@@ -1,0 +1,19 @@
+# Adapted from Buildbarn bb-deployments (Apache-2.0) for the Abseil workload.
+module(name = "remote_api_bench_abseil_hello")
+
+bazel_dep(name = "abseil-cpp", version = "20260817.0")
+bazel_dep(name = "googletest", version = "1.18.0")
+bazel_dep(name = "llvm", version = "0.8.24")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_cc", version = "0.2.25")
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+http_archive(
+    name = "abseil-hello",
+    patches = ["//:bazel-9.diff"],
+    sha256 = "2b61b5fb3ef827536b08c0887f8caf39d122c23b17d697b12bd9d79b9268bbe1",
+    strip_prefix = "abseil-hello-d4018e85a8764c3adcf21074b78089b5f5dc806b/bazel-hello",
+    urls = ["https://github.com/abseil/abseil-hello/archive/d4018e85a8764c3adcf21074b78089b5f5dc806b.zip"],
+)
+
+register_toolchains("@llvm//toolchain:all")
